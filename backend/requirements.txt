@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+torch
+transformers
+accelerate
+bitsandbytes
+langchain
+sentence-transformers
+pypdf
+faiss-cpu
+rank_bm25
+langchain_community

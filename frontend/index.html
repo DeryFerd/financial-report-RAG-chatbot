@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📊 Financial RAG Chatbot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📊 Financial RAG Chatbot</h1>
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-moon"></i>
+    </button>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">📂 Documents</div>
+      <div class="upload-area" id="uploadArea">
+        <i class="fas fa-file-upload"></i>
+        <p>Tarik &amp; letakkan PDF/TXT di sini</p>
+        <input type="file" id="fileInput" multiple accept=".pdf,.txt" style="display:none"/>
+      </div>
+      <div class="manual-upload">
+        <button id="manualUploadBtn">Pilih File</button>
+      </div>
+      <div class="document-list" id="documentList">
+        <!-- Documents will be added here -->
+      </div>
+    </aside>
+
+    <!-- Main Panel -->
+    <main class="main-panel">
+      <div class="chat-container" id="chatContainer">
+        
+      </div>
+
+      <div class="chat-controls">
+        <input type="text" class="chat-input" id="userInput" placeholder="Ketik pertanyaan Anda..." />
+        <button class="control-btn send-btn" id="sendBtn">
+          <i class="fas fa-paper-plane"></i> Kirim
+        </button>
+        <button class="control-btn clear-btn" id="clearBtn">
+          <i class="fas fa-trash"></i> Clear
+        </button>
+        <button class="control-btn export-btn" id="exportBtn">
+          <i class="fas fa-download"></i> Export
+        </button>
+      </div>
+
+          <!-- Search results will appear here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Citation Popup -->
+  <div class="source-popup" id="sourcePopup">
+    <button class="popup-close" id="popupClose">&times;</button>
+    <h4 id="popupTitle"></h4>
+    <p id="popupContent"></p>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
