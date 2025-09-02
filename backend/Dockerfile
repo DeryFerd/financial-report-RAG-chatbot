@@ -4,6 +4,19 @@ FROM python:3.9-slim
 # Tetapkan direktori kerja di dalam container
 WORKDIR /app
 
+# --- [BAGIAN BARU] BUAT DIREKTORI & BERI IZIN ---
+# Buat direktori yang dibutuhkan oleh aplikasi
+RUN mkdir -p /app/temp_uploads
+
+# Ganti kepemilikan direktori kerja ke user non-root 'user'
+# User 'user' (uid 1000) secara default ada di image ini
+RUN chown -R 1000:1000 /app
+
+# Ganti ke user non-root
+USER 1000
+# --- Akhir Bagian Baru ---
+
+
 # Salin file requirements dulu untuk caching yang lebih efisien
 COPY requirements.txt .
 
